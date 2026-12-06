@@ -100,7 +100,7 @@ describe("the exported commands say and prepare what the Playground run used", (
 });
 
 describe("a charge on the integrated Test: the export reproduces it through Collect's public routes (CONTRATO v1.6, D1 of 27/11)", () => {
-  for (const [name, exampleId] of [["checkout-agent", "aula-experimental"], ["collections-agent", "acordo-1150"]] as const) {
+  for (const [name, exampleId] of [["checkout-agent", "aula-experimental"], ["collections-agent", "acordo-1150"], ["pix-payment-agent", "happy-path"]] as const) {
     it(`${name} with a model: --rail api with the Test payer, the test key and what it needs named and never written, the routes listed`, async () => {
       const { descriptor } = await hostedKit(join(ROOT, `agents/${name}`), ROOT);
       // The kit's codespar-test executor charges through the platform: it requires platform.charges, unblocked.
