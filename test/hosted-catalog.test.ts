@@ -75,7 +75,7 @@ describe("the hosted catalog of this repository", () => {
     }
   });
 
-  it("pix-payment-agent charges on the integrated Test through the platform's receive proposals (v1.6), the kit's own API rail still blocked", async () => {
+  it("pix-payment-agent charges on the integrated Test through the platform's receive proposals (v1.6), and its own API rail through Collect (D1)", async () => {
     const pix = (await catalog()).get("pix-payment-agent")!;
     expect(pix.presentation).toMatchObject({ "pt-BR": { title: "Pix Payment Agent" }, en: { title: "Pix Payment Agent" } });
     expect(pix.cookbook).toBe("pix-payment-agent");
@@ -84,7 +84,7 @@ describe("the hosted catalog of this repository", () => {
       { id: "simulator", evidence: "simulated", requires: [], blockedBy: [] },
       { id: "codespar-test", evidence: "charge_status", requires: ["platform.test_project", "platform.consumer_mandate", "platform.charges"], blockedBy: [] },
     ]);
-    expect(pix.capabilityMaturity["bolepix-receivables"]).toBe("blocked");
+    expect(pix.capabilityMaturity["bolepix-receivables"]).toBe("sandbox");
     expect(pix.tools).toEqual([{ name: "codespar_charge", effect: "charge" }, { name: "list_orders", effect: "read" }]);
     // The business inputs of each example, in both locales.
     for (const example of pix.examples) for (const locale of ["pt-BR", "en"] as const) expect(example.presentation![locale].inputs?.length, `${example.id} ${locale}`).toBeGreaterThan(0);

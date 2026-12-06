@@ -1665,7 +1665,7 @@
         "receipt-verification"
       ],
       "capabilityMaturity": {
-        "bolepix-receivables": "blocked",
+        "bolepix-receivables": "sandbox",
         "receipt-verification": "blocked"
       },
       "supportedModelModes": [
