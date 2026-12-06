@@ -238,9 +238,11 @@ describe("hosted, on the simulator, from each kit's own example", () => {
     const bundle = JSON.stringify(exported.events);
     expect(bundle).toContain("nfse.not_run");
     expect(bundle).not.toMatch(/invoice\.opened|nfse_stub/);
-    // The run's own export starts the kit on its stub rail: the integrated charge does not reproduce outside (CONTRATO v1.6).
+    // A replayed run's export replays it on the stub rail (its dates are the recording's), asks for no CodeSpar key, and says
+    // that a run with a model reaches Collect through --rail api (D1 of 27/11, OPEN_QUESTIONS §69).
     expect(exported.code.commands[exported.code.commands.length - 1]).toBe("npm start --workspace=agents/checkout-agent -- --scenario aula-experimental --rail stub --mode human --locale pt-BR");
-    expect(exported.code.commands.join("\n")).not.toMatch(/--rail api|CODESPAR_API_KEY/);
+    expect(exported.code.commands.join("\n")).not.toMatch(/CODESPAR_API_KEY|\.env/);
+    expect(exported.code.commands.join("\n")).toContain("rode com um modelo: --rail api --simulate-payer --wait 300 --provider anthropic");
   });
 
   it("pix-payment-agent on codespar-test: the order's Pix is a platform receive proposal for exactly its total, sent by a person and paid by the Test payer", async () => {

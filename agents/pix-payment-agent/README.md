@@ -21,7 +21,7 @@ Read from `agent.yaml` `maturity`:
 
 | Capability | Maturity | What it means |
 |---|---|---|
-| `bolepix-receivables` | blocked | The sandbox does not issue a payable bolepix through `POST /v1/charges` (ent#1816). The stub rail and the scenarios run the cycle; hosted on the integrated Test the platform issues it (CONTRATO v1.6). |
+| `bolepix-receivables` | sandbox | `--rail api` charges through Collect's public routes (a link paid by the CodeSpar Test payer at the provider's sandbox, D1 of 27/11); hosted on the integrated Test the platform issues it (CONTRATO v1.6). `POST /v1/charges` (ent#1816) is not used. |
 | `receipt-verification` | blocked | The API seals no record for a paid charge: no chain, no Ed25519 signature to verify. |
 
 ## What the agent applies alone
@@ -46,6 +46,6 @@ and hands the QR and the copia-e-cola over in the conversation itself; it declar
 
 ## Going to production
 
-Swap the stub for the API rail once ent#1816 closes (`--rail api`, a `csk_test_` key first), bind the order book to the
+Swap the stub for the API rail (`--rail api`: Collect's public routes, a `csk_test_` key with `collect:read` and `collect:write` first), bind the order book to the
 store's own system instead of `src/orders.ts`, and keep the order policy: the amount comes from the order, never from the
 chat.
