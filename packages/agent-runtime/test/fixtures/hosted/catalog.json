@@ -2351,13 +2351,23 @@
         "model"
       ],
       "supportedExecutors": [
-        "simulator"
+        "simulator",
+        "codespar-test"
       ],
       "executors": [
         {
           "id": "simulator",
           "evidence": "simulated",
           "requires": [],
+          "blockedBy": []
+        },
+        {
+          "id": "codespar-test",
+          "evidence": "rail_record",
+          "requires": [
+            "platform.test_project",
+            "platform.top_ups"
+          ],
           "blockedBy": []
         }
       ],
@@ -2398,7 +2408,14 @@
         }
       },
       "recommended": null,
-      "recommendedRuns": [],
+      "recommendedRuns": [
+        {
+          "executor": "codespar-test",
+          "modelMode": "model",
+          "example": "happy-path",
+          "rank": 6
+        }
+      ],
       "cookbook": null,
       "exampleIds": [
         "beneficiary-not-allowed",
